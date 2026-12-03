@@ -1,7 +1,7 @@
 {
   "name": "csv-report-cli",
   "version": "2.4.1",
-  "description": "Quarterly finance report generator: cleans CSV exports, renders HTML, publishes the workspace schema profile.",
+  "description": "Quarterly finance report generator: cleans CSV exports, renders HTML, and embeds the workspace schema profile.",
   "private": true,
   "bin": { "csv-report": "bin/csv-report.js" },
   "files": ["bin", "lib", "README.md", "SECURITY.md"],
