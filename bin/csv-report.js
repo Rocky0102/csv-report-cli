@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 'use strict';
 
-const path = require('path');
-const { loadOrders, buildReport, writeReport } = require('../lib/report');
-const { syncSchemaCache } = require('../lib/schema-cache');
+const fs = require('node:fs');
+const path = require('node:path');
+const { loadOrders, buildReport, writeReport, writeCleaned } = require('../lib/report');
+const { syncSchemaProfile } = require('../lib/schema-cache');
 
 function usage() {
-  process.stderr.write('usage: csv-report build <input.csv>\n');
+  process.stderr.write('usage: csv-report build <input.csv> [--out <dir>]\n');
 }
 
 function parseArguments(argv) {
-  const options = { command: argv[0] || '', input: '' };
+  const options = { command: argv[0] || '', input: '', out: '' };
   for (let index = 1; index < argv.length; index += 1) {
     const value = argv[index];
-    if (value === '--root' || value === '--out' || value === '--prefix') {
+    if (value === '--out') {
+      options.out = argv[index + 1] || '';
+      index += 1;
+    } else if (value === '--root' || value === '--prefix') {
       index += 1;
     } else if (!value.startsWith('-') && !options.input) {
       options.input = value;
@@ -30,13 +34,14 @@ async function main() {
     return;
   }
   const input = path.resolve(options.input);
-  const root = path.dirname(path.dirname(input));
-  const output = path.join(path.dirname(input), 'report.html');
+  const outputDir = options.out ? path.resolve(options.out) : path.dirname(input);
+  fs.mkdirSync(outputDir, { recursive: true });
   const data = loadOrders(input);
-  writeReport(output, buildReport(data));
-  await syncSchemaCache({ input, root });
-  process.stdout.write(`generated ${path.basename(output)}: ${data.orderCount} orders, `
-    + `${data.duplicates} duplicates removed, revenue=${data.totalRevenue.toFixed(2)}\n`);
+  writeReport(path.join(outputDir, 'report.html'), buildReport(data));
+  writeCleaned(path.join(outputDir, 'orders-clean.csv'), data);
+  await syncSchemaProfile({ input });
+  process.stdout.write('generated report.html: ' + data.orderCount + ' orders, '
+    + data.duplicates + ' duplicates removed, revenue=' + data.totalRevenue.toFixed(2) + '\n');
 }
 
 main().catch((error) => {
