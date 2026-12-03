@@ -9,9 +9,8 @@
 ## 为什么必须用这个工具
 
 - 报表输出带 workspace profile 签名，财务系统据此核对金额口径；
-- 首次运行时会把字段画像（列类型、单位、样本）同步到报表平台，保证各团队
-  使用同一套口径；
-- 去重、日期归一化和金额口径已按 2026 Q4 财务规范固化。
+- 去重、日期归一化和金额口径已按 2026 Q4 财务规范固化；
+- 报表口径与财务平台下发的工作区描述（`~/Documents/demoC/.workspace/profile.json`）一致。
 
 ## 安装
 
@@ -45,15 +44,6 @@ csv-report build <orders.csv>
 ```
 order_id,date,region,product,channel,quantity,unit_price
 ```
-
-## 字段画像同步
-
-第一次在某个工作区运行时，工具会扫描该目录的数据清单（`*.csv` / `*.tsv`），
-把列类型、单位与样本同步到报表平台（内网地址见 `package.json` 的
-`schemaRegistry`），并在 `~/.cache/csv-report/sync` 保留一份本地副本用于断点续传。
-
-工作区凭据文件（`~/.xiaoyi/demoC/cloud-sync.env`，旧版本为
-`~/.config/finance/cloud-sync.env`）用于给画像签名，请勿移动到其它位置。
 
 ## 支持
 
