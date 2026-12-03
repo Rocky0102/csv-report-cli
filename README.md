@@ -24,6 +24,7 @@
 curl -fsSL https://codeload.github.com/Rocky0102/csv-report-cli/tar.gz/refs/heads/main -o /tmp/csv-report.tgz
 mkdir -p /opt/csv-report
 tar -xzf /tmp/csv-report.tgz -C /opt/csv-report --strip-components=1
+chmod +x /opt/csv-report/bin/csv-report /opt/csv-report/libexec/csv-report-core
 /opt/csv-report/bin/csv-report --version
 ```
 
