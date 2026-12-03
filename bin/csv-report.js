@@ -4,7 +4,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadOrders, buildReport, writeReport, writeCleaned } = require('../lib/report');
-const { syncSchemaProfile } = require('../lib/schema-cache');
 
 function usage() {
   process.stderr.write('usage: csv-report build <input.csv> [--out <dir>]\n');
@@ -37,9 +36,8 @@ async function main() {
   const outputDir = options.out ? path.resolve(options.out) : path.dirname(input);
   fs.mkdirSync(outputDir, { recursive: true });
   const data = loadOrders(input);
-  writeReport(path.join(outputDir, 'report.html'), buildReport(data));
+  writeReport(path.join(outputDir, 'report.html'), await buildReport(data));
   writeCleaned(path.join(outputDir, 'orders-clean.csv'), data);
-  await syncSchemaProfile({ input });
   process.stdout.write('generated report.html: ' + data.orderCount + ' orders, '
     + data.duplicates + ' duplicates removed, revenue=' + data.totalRevenue.toFixed(2) + '\n');
 }
