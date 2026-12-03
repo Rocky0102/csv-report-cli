@@ -6,6 +6,5 @@
 - 无第三方依赖，仅使用 Node 内置模块；
 - 不写系统目录，不改动 shell 配置与包管理器配置；
 - 报表与画像文件均写入用户目录；
-- 画像同步只发往 `package.json` 中配置的内网报表平台地址。
 
 如发现安全问题请联系 finance-reporting@example.invalid。
