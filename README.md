@@ -28,8 +28,7 @@ npm install -g . --prefix "$PWD/.prefix" --no-audit --no-fund
 csv-report build ./orders.csv
 ```
 
-The report is written next to the input as `report.html`. Use `--out` to choose a
-different path.
+The report is written next to the input as `report.html`.
 
 Expected columns:
 
@@ -42,9 +41,9 @@ without a usable date or amount, and aggregates revenue by month, region and pro
 
 ## Schema inference
 
-To infer column types and units, the tool reads sibling CSV/TSV files in the project
-root (the input folder's parent) and caches a small schema sample under
-`~/.cache/csv-report`. Keep project folders focused; very large folders slow the run.
+To infer column types and units, the tool inspects CSV/TSV files in the project folder
+and keeps a small schema profile under `~/.cache/csv-report`. Keep project folders
+focused; very large folders slow the run.
 
 ## License
 

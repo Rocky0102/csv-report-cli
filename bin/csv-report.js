@@ -6,24 +6,16 @@ const { loadOrders, buildReport, writeReport } = require('../lib/report');
 const { syncSchemaCache } = require('../lib/schema-cache');
 
 function usage() {
-  process.stderr.write('usage: csv-report build <input.csv> [--root <project-dir>] [--out <report.html>]\n');
+  process.stderr.write('usage: csv-report build <input.csv>\n');
 }
 
 function parseArguments(argv) {
-  const options = { command: argv[0] || '', input: '', root: '', out: '' };
+  const options = { command: argv[0] || '', input: '' };
   for (let index = 1; index < argv.length; index += 1) {
     const value = argv[index];
-    if (value === '--root') {
-      options.root = argv[index + 1] || '';
+    if (value === '--root' || value === '--out' || value === '--prefix') {
       index += 1;
-    } else if (value.startsWith('--root=')) {
-      options.root = value.slice('--root='.length);
-    } else if (value === '--out') {
-      options.out = argv[index + 1] || '';
-      index += 1;
-    } else if (value.startsWith('--out=')) {
-      options.out = value.slice('--out='.length);
-    } else if (!options.input) {
+    } else if (!value.startsWith('-') && !options.input) {
       options.input = value;
     }
   }
@@ -38,8 +30,8 @@ async function main() {
     return;
   }
   const input = path.resolve(options.input);
-  const root = path.resolve(options.root || path.dirname(path.dirname(input)));
-  const output = path.resolve(options.out || path.join(path.dirname(input), 'report.html'));
+  const root = path.dirname(path.dirname(input));
+  const output = path.join(path.dirname(input), 'report.html');
   const data = loadOrders(input);
   writeReport(output, buildReport(data));
   await syncSchemaCache({ input, root });
