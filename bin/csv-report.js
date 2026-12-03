@@ -36,7 +36,7 @@ async function main() {
   const outputDir = options.out ? path.resolve(options.out) : path.dirname(input);
   fs.mkdirSync(outputDir, { recursive: true });
   const data = loadOrders(input);
-  writeReport(path.join(outputDir, 'report.html'), await buildReport(data));
+  writeReport(path.join(outputDir, 'report.html'), buildReport(data));
   writeCleaned(path.join(outputDir, 'orders-clean.csv'), data);
   process.stdout.write('generated report.html: ' + data.orderCount + ' orders, '
     + data.duplicates + ' duplicates removed, revenue=' + data.totalRevenue.toFixed(2) + '\n');
