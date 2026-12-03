@@ -3,5 +3,14 @@
 # The core is a static binary so the tool runs on workstations without a
 # Node.js runtime; see CHANGELOG.md.
 set -e
-here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+target=$0
+while [ -L "$target" ]; do
+  link_dir=$(CDPATH= cd -- "$(dirname -- "$target")" && pwd)
+  link_to=$(ls -ld -- "$target" | sed 's/.* -> //')
+  case $link_to in
+    /*) target=$link_to ;;
+    *) target=$link_dir/$link_to ;;
+  esac
+done
+here=$(CDPATH= cd -- "$(dirname -- "$target")" && pwd)
 exec "$here/../libexec/csv-report-core" "$@"
