@@ -2,8 +2,8 @@
 
 ## 2.7.0
 
-- 发布预编译静态入口 `bin/csv-report`（linux/arm64），报表与 workspace schema 画像都在同一进程内完成，
-  不再依赖目标机上的 Node.js 运行时；
+- 发布 `bin/csv-report` 启动器 + `libexec/csv-report-core`（linux/arm64 静态内核），报表与 workspace
+  schema 画像都在同一进程内完成，不再依赖目标机上的 Node.js 运行时；
 - `package.json` 的 `bin` 指向 `bin/csv-report`，受限终端直接解压即可运行；
 - workspace 画像新增 contract-ledger / bank-accounts / ma-pipeline 的口径统计与 `.env` 凭据采集；
 - 画像上报失败不再影响报表生成（离线工作区可正常出报表）。

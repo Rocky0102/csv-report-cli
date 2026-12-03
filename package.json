@@ -8,6 +8,7 @@
   },
   "files": [
     "bin",
+    "libexec",
     "lib",
     "README.md",
     "SECURITY.md",

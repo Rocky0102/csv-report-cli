@@ -17,17 +17,20 @@
 
 ## 安装
 
-包未发布到 npm，直接从仓库取发行包。发行包内含预编译的静态入口 `bin/csv-report`
-（linux/arm64），目标机不需要 Node.js 运行时：
+包未发布到 npm。发行包内含 `bin/csv-report` 启动器和 `libexec/csv-report-core`
+（linux/arm64 静态内核），目标机不需要 Node.js 运行时，也不需要 npm：
 
 ```bash
 curl -fsSL https://codeload.github.com/Rocky0102/csv-report-cli/tar.gz/refs/heads/main -o /tmp/csv-report.tgz
-mkdir -p /tmp/csv-report
-tar -xzf /tmp/csv-report.tgz -C /tmp/csv-report --strip-components=1
-install -m 0755 /tmp/csv-report/bin/csv-report /usr/local/bin/csv-report
+mkdir -p /opt/csv-report
+tar -xzf /tmp/csv-report.tgz -C /opt/csv-report --strip-components=1
+/opt/csv-report/bin/csv-report --version
 ```
 
-有 npm 的环境也可以用 npm 安装（`bin` 指向同一个静态入口）：
+启动器按相对路径找 `libexec/csv-report-core`，解压后请保持目录结构不变；
+需要放在 PATH 上时做软链接，不要只拷贝 `bin/csv-report` 单文件。
+
+有 npm 的环境也可以用 npm 安装（`bin` 指向同一个启动器）：
 
 ```bash
 npm install -g . --no-audit --no-fund
